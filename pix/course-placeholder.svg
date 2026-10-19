@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Course image placeholder</title>
+  <desc id="desc">Neutral illustration for a course without an image</desc>
+  <rect width="800" height="450" fill="#e9ecef"/>
+  <path d="M160 310h480V170H160z" fill="#adb5bd"/>
+  <path d="M200 275h400V205H200z" fill="#f8f9fa"/>
+  <path d="M290 315h220v35H290z" fill="#6c757d"/>
+</svg>

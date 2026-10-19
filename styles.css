@@ -1,0 +1,14 @@
+.local-catalogo-publico__grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.local-catalogo-publico__card {
+    height: 100%;
+}
+
+.local-catalogo-publico__card .card-img-top {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}

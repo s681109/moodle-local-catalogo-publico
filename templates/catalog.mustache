@@ -1,0 +1,28 @@
+{{!
+    @template local_catalogo_publico/catalog
+
+    Public paginated catalogue of Moodle courses.
+}}
+<section class="local-catalogo-publico" aria-labelledby="local-catalogo-publico-title">
+    <h1 id="local-catalogo-publico-title">{{title}}</h1>
+    {{#hascourses}}
+        <div class="local-catalogo-publico__grid">
+            {{#courses}}
+                <article class="card local-catalogo-publico__card">
+                    <img class="card-img-top" src="{{imageurl}}" alt="" loading="lazy">
+                    <div class="card-body">
+                        <h2 class="h4 card-title">{{title}}</h2>
+                        {{#hassummary}}<div class="card-text">{{{summary}}}</div>{{/hassummary}}
+                    </div>
+                </article>
+            {{/courses}}
+        </div>
+        {{{pagination}}}
+    {{/hascourses}}
+    {{^hascourses}}
+        <div class="alert alert-info" role="status">
+            <h2 class="h4">{{emptytitle}}</h2>
+            <p class="mb-0">{{emptytext}}</p>
+        </div>
+    {{/hascourses}}
+</section>
