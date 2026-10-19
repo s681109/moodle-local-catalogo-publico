@@ -1,0 +1,15 @@
+{{! @template local_catalogo_publico/showcase }}
+<section class="local-catalogo-publico" aria-labelledby="local-catalogo-publico-title">
+    {{#embedded}}<h2 id="local-catalogo-publico-title">{{title}}</h2>{{/embedded}}
+    {{^embedded}}<h1 id="local-catalogo-publico-title">{{title}}</h1>{{/embedded}}
+    <form class="local-catalogo-publico__filters" action="{{actionurl}}" method="get">
+        <label>{{#str}}searchcourses, local_catalogo_publico{{/str}}<input type="search" name="q" value="{{query}}"></label>
+        <label>{{#str}}category, core{{/str}}
+            <select name="category"><option value="">{{#str}}allcategories, core{{/str}}</option>{{#categories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/categories}}</select>
+        </label>
+        <button type="submit" class="btn btn-primary">{{#str}}filter, core{{/str}}</button>
+        {{#hasfilters}}<a class="btn btn-link" href="{{clearurl}}">{{#str}}clearfilters, local_catalogo_publico{{/str}}</a>{{/hasfilters}}
+    </form>
+    {{#hascourses}}<div class="local-catalogo-publico__grid">{{#courses}}<article class="card local-catalogo-publico__card"><img class="card-img-top" src="{{imageurl}}" alt="" loading="lazy"><div class="card-body"><h3 class="h4 card-title">{{title}}</h3>{{#hassummary}}<div class="card-text">{{{summary}}}</div>{{/hassummary}}</div></article>{{/courses}}</div>{{{pagination}}}{{/hascourses}}
+    {{^hascourses}}<div class="alert alert-info" role="status"><h3 class="h4">{{emptytitle}}</h3><p class="mb-0">{{emptytext}}</p></div>{{/hascourses}}
+</section>

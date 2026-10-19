@@ -4,6 +4,23 @@
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
 }
 
+.local-catalogo-publico__filters {
+    align-items: end;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(12rem, 2fr) minmax(12rem, 1fr) auto auto;
+    margin: 1.5rem 0;
+}
+
+.local-catalogo-publico__filters label {
+    display: grid;
+    gap: .25rem;
+}
+
+@media (max-width: 48rem) {
+    .local-catalogo-publico__filters { grid-template-columns: 1fr; }
+}
+
 .local-catalogo-publico__card {
     height: 100%;
 }
