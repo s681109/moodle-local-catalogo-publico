@@ -1,0 +1,20 @@
+{{! @template local_catalogo_publico/details }}
+<article class="local-catalogo-publico__details">
+    <img class="local-catalogo-publico__details-image" src="{{imageurl}}" alt="">
+    <p class="local-catalogo-publico__details-category">{{category}}</p>
+    <h1>{{title}}</h1>
+    {{#hassummary}}
+        <section aria-labelledby="local-catalogo-publico-summary">
+            <h2 id="local-catalogo-publico-summary">{{#str}}coursesummary, local_catalogo_publico{{/str}}</h2>
+            <div>{{{summary}}}</div>
+        </section>
+    {{/hassummary}}
+    {{#metadata}}<dl class="local-catalogo-publico__metadata"><dt>{{label}}</dt><dd>{{{value}}}</dd></dl>{{/metadata}}
+    {{#hassyllabus}}
+        <section class="local-catalogo-publico__syllabus" aria-labelledby="local-catalogo-publico-syllabus">
+            <h2 id="local-catalogo-publico-syllabus">{{#str}}syllabus, local_catalogo_publico{{/str}}</h2>
+            {{#syllabus}}<section><h3>{{name}}</h3>{{{summary}}}{{#children}}<section><h4>{{name}}</h4>{{{summary}}}</section>{{/children}}</section>{{/syllabus}}
+        </section>
+    {{/hassyllabus}}
+    <p><a class="btn btn-primary" href="{{accessurl}}">{{accessbuttontext}}</a></p>
+</article>

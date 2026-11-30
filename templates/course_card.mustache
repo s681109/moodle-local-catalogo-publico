@@ -1,0 +1,27 @@
+{{! Shared by the standalone catalogue and the embedded showcase. }}
+<article class="card local-catalogo-publico__card">
+    <a class="local-catalogo-publico__card-media" href="{{detailsurl}}" aria-label="{{imagelabel}}">
+        {{#imageurl}}<img class="card-img-top" src="{{imageurl}}" alt="" loading="lazy">{{/imageurl}}
+        {{^imageurl}}<div class="local-catalogo-publico__card-placeholder" aria-hidden="true"></div>{{/imageurl}}
+    </a>
+    <div class="card-body">
+        <div class="local-catalogo-publico__card-category">{{category}}</div>
+        <h3 class="h4 card-title"><a href="{{detailsurl}}">{{title}}</a></h3>
+        {{#hassummary}}<div class="card-text">{{summary}}</div>{{/hassummary}}
+        {{#hasmore}}<a class="local-catalogo-publico__card-more" href="{{detailsurl}}">{{morelabel}}</a>{{/hasmore}}
+        <div class="local-catalogo-publico__card-footer">
+        {{#hasmetadata}}<div class="local-catalogo-publico__card-metadata">{{#metadata}}<div class="local-catalogo-publico__card-metadata-item">
+            {{#isduration}}<svg class="local-catalogo-publico__card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{/isduration}}
+            {{#islevel}}<svg class="local-catalogo-publico__card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 16h4v5H3zm7-6h4v11h-4zm7-7h4v18h-4z"></path></svg>{{/islevel}}
+            {{#iscertificate}}<svg class="local-catalogo-publico__card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"></circle><path d="M9 12l-1 9 4-2 4 2-1-9"></path></svg><span>{{label}}</span>{{/iscertificate}}
+            {{^iscertificate}}<span class="local-catalogo-publico__card-metadata-label">{{label}}: </span><div>{{{value}}}</div>{{/iscertificate}}
+        </div>{{/metadata}}</div>{{/hasmetadata}}
+        {{#loggedin}}<form class="local-catalogo-publico__favorite-form" method="post" action="{{favoriteaction}}">
+            <input type="hidden" name="id" value="{{courseid}}"><input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="returnurl" value="{{returnurl}}"><input type="hidden" name="action" value="{{#favorited}}remove{{/favorited}}{{^favorited}}add{{/favorited}}">
+            <button type="submit" class="local-catalogo-publico__favorite {{#favorited}}is-favorite{{/favorited}}" aria-label="{{favoritelabel}}" title="{{favoritelabel}}" aria-pressed="{{#favorited}}true{{/favorited}}{{^favorited}}false{{/favorited}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.4 4.4 13C.4 9.1 2.9 3.7 7.3 3.7c2 0 3.5 1 4.7 2.5 1.2-1.5 2.7-2.5 4.7-2.5 4.4 0 6.9 5.4 2.9 9.3z"/></svg></button>
+        </form>{{/loggedin}}
+        {{^loggedin}}<a class="local-catalogo-publico__favorite local-catalogo-publico__favorite-login" href="{{loginurl}}" aria-label="{{favoritelabel}}" title="{{favoritelabel}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.4 4.4 13C.4 9.1 2.9 3.7 7.3 3.7c2 0 3.5 1 4.7 2.5 1.2-1.5 2.7-2.5 4.7-2.5 4.4 0 6.9 5.4 2.9 9.3z"/></svg></a>{{/loggedin}}
+        </div>
+    </div>
+</article>

@@ -1,48 +1,15 @@
 # Catálogo público de cursos
 
-Plugin local Moodle `local_catalogo_publico` para descoberta pública de cursos. Ele não depende do tema Moocuems e pode ser usado por outros temas por meio de suas páginas públicas e do bloco de vitrine.
+Componente Moodle `local_catalogo_publico` que fornecerá descoberta pública, filtros e detalhes de cursos sem depender de um tema específico.
 
-## Compatibilidade
+O tema `theme_moocuems` integra-se somente pelas URLs públicas deste plugin.
 
-- Moodle 4.5.x
-- Versão atual: `2026110300`
+## Metadados opcionais
 
-## Recursos
-
-- Busca por nome e resumo do curso.
-- Filtros por categoria nativa e nível configurável.
-- Paginação de resultados.
-- Página pública de detalhes.
-- Favoritos para usuários autenticados.
-- Metadados opcionais: duração, nível, público, certificado e tutor.
-- Ementa pública de cursos nos formatos Tópicos, Multitopic e OneTopic.
-
-Somente cursos e categorias visíveis são apresentados. Cursos ocultos ou não elegíveis não aparecem em resultados e retornam 404 na URL pública de detalhes.
-
-## Instalação
-
-Copie este diretório para `local/catalogo_publico` e execute, na raiz do Moodle:
-
-```sh
-php admin/cli/upgrade.php --non-interactive
-php admin/cli/purge_caches.php
-```
-
-## Administração
-
-Em **Administração do site → Plugins → Plugins locais → Catálogo público de cursos**, é possível configurar:
-
-- título do catálogo;
-- rótulo da busca;
-- textos dos botões da página de detalhes;
-- `shortnames` de campos personalizados usados como metadados.
-
-Os campos configurados precisam estar visíveis a todos e não podem ser campos de senha. Deixe um mapeamento vazio para desativá-lo.
-
-## Páginas públicas
-
-- Catálogo: `/local/catalogo_publico/index.php`
-- Detalhes: `/local/catalogo_publico/details.php?id={id-do-curso}`
-- Favoritos autenticados: `/local/catalogo_publico/favorites.php`
-
-Para adicionar a superfície de descoberta à página inicial, instale também o bloco `block_catalogo_publico`.
+Em Administração do site > Plugins > Plugins locais > Catálogo público de cursos,
+informe o nome curto do campo personalizado nativo para cada metadado desejado.
+Deixe em branco para desativar. Apenas campos visíveis a todos e que não sejam
+campos de senha são apresentados, independentemente do perfil de quem acessa.
+O filtro de nível aceita campos de texto ou menu de seleção e aparece somente
+quando há valores preenchidos em cursos elegíveis. Campos sem valor não são
+exibidos na página de detalhes e não impedem a inclusão do curso no catálogo.
