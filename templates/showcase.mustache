@@ -6,7 +6,10 @@
         {{#preserveredirect}}<input type="hidden" name="redirect" value="0">{{/preserveredirect}}
         <label>{{searchlabel}}<input type="search" name="q" value="{{query}}"></label>
         <label>{{#str}}category, core{{/str}}
-            <select name="category"><option value="">{{#str}}allcategories, core{{/str}}</option>{{#categories}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/categories}}</select>
+            <select name="category">
+                <option value="">{{#str}}allcategories, core{{/str}}</option>
+                {{#categorygroups}}<optgroup label="{{label}}">{{#options}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}</optgroup>{{/categorygroups}}
+            </select>
         </label>
         {{#haslevels}}<label>{{#str}}metadatalevel, local_catalogo_publico{{/str}}
             <select name="level"><option value="">{{#str}}alllevels, local_catalogo_publico{{/str}}</option>{{#levels}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/levels}}</select>
