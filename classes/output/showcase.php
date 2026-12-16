@@ -169,7 +169,7 @@ class showcase implements renderable, templatable {
             $depth = count($ancestorids) - 1;
             $label = $depth === 0
                 ? get_string('categorygroupall', 'local_catalogo_publico', $rootname)
-                : str_repeat("\u{2014} ", $depth) . format_string($category->name);
+                : str_repeat("\u{2003}", $depth) . format_string($category->name);
             $groups[$rootid]['options'][] = [
                 'id' => (int)$category->id,
                 'label' => $label,
