@@ -36,7 +36,8 @@ $context = context_course::instance($course->id);
 $title = format_string($course->fullname, true, ['context' => $context]);
 $summary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
 $imageurl = \core_course\external\course_summary_exporter::get_course_image($course);
-$syllabus = \local_catalogo_publico\syllabus::for_course($course);
+$showsyllabus = \local_catalogo_publico\details::show_syllabus();
+$syllabus = $showsyllabus ? \local_catalogo_publico\syllabus::for_course($course) : [];
 $accessbuttontext = trim((string)get_config('local_catalogo_publico', 'accessbuttontext'));
 $accessbuttontext = $accessbuttontext === '' ? get_string('accesscourse', 'local_catalogo_publico') : $accessbuttontext;
 $backbuttontext = trim((string)get_config('local_catalogo_publico', 'backbuttontext'));
@@ -55,6 +56,6 @@ echo $OUTPUT->render_from_template('local_catalogo_publico/details', [
     'backbuttontext' => s($backbuttontext),
     'metadata' => \local_catalogo_publico\metadata::for_course($course->id),
     'syllabus' => $syllabus,
-    'hassyllabus' => !empty($syllabus),
+    'hassyllabus' => $showsyllabus && !empty($syllabus),
 ]);
 echo $OUTPUT->footer();

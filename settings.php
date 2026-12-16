@@ -25,6 +25,12 @@ if ($hassiteconfig) {
             get_string('detailbuttonsheading', 'local_catalogo_publico'),
             get_string('detailbuttonsheadingdesc', 'local_catalogo_publico')
         ));
+        $settings->add(new admin_setting_configcheckbox(
+            'local_catalogo_publico/showsyllabus',
+            get_string('showsyllabussetting', 'local_catalogo_publico'),
+            get_string('showsyllabussettingdesc', 'local_catalogo_publico'),
+            1
+        ));
         $settings->add(new admin_setting_configtext(
             'local_catalogo_publico/accessbuttontext',
             get_string('accessbuttontextsetting', 'local_catalogo_publico'),
@@ -38,7 +44,8 @@ if ($hassiteconfig) {
             get_string('backbuttontextsettingdesc', 'local_catalogo_publico'),
             '',
             PARAM_TEXT
-        ));        foreach (['duration', 'level', 'audience', 'certificate', 'tutor'] as $key) {
+        ));
+        foreach (['duration', 'level', 'audience', 'certificate', 'tutor'] as $key) {
             $settings->add(new admin_setting_configtext(
                 'local_catalogo_publico/metadata' . $key,
                 get_string('metadata' . $key, 'local_catalogo_publico'),
