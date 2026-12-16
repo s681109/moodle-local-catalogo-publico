@@ -77,9 +77,9 @@ final class showcase_test extends \advanced_testcase {
         $this->assertNotNull($group);
         $this->assertSame('All in Automated parent category', $group['options'][0]['label']);
         $this->assertSame((int)$parent->id, $group['options'][0]['id']);
-        $this->assertSame("\u{2014} Automated child category", $group['options'][1]['label']);
+        $this->assertSame("\u{2003}Automated child category", $group['options'][1]['label']);
         $this->assertSame((int)$child->id, $group['options'][1]['id']);
-        $this->assertSame("\u{2014} \u{2014} Automated grandchild category", $group['options'][2]['label']);
+        $this->assertSame("\u{2003}\u{2003}Automated grandchild category", $group['options'][2]['label']);
         $this->assertSame((int)$grandchild->id, $group['options'][2]['id']);
     }
 }
