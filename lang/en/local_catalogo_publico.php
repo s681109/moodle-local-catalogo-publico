@@ -2,6 +2,7 @@
 // This file is part of Moodle - http://moodle.org/
 
 $string['pluginname'] = 'Public course catalog';
+$string['categorygroupall'] = 'All in {$a}';
 $string['catalogtitle'] = 'Course catalog';
 $string['clearfilters'] = 'Clear filters';
 $string['emptytext'] = 'There are no courses available in the catalog at the moment.';

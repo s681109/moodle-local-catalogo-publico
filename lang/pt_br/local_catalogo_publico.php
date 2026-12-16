@@ -24,6 +24,7 @@ $string['emptytext'] = 'Não há cursos disponíveis no catálogo no momento.';
 $string['emptytitle'] = 'Nenhum curso disponível';
 
 $string['pluginname'] = 'Catálogo público de cursos';
+$string['categorygroupall'] = 'Todos em {$a}';
 $string['favorites'] = 'Favoritos';
 $string['favoritesemptytitle'] = 'Nenhum curso favorito encontrado';
 $string['favoritesemptytext'] = 'Salve cursos do catálogo para encontrá-los aqui.';

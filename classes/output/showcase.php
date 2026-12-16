@@ -108,7 +108,7 @@ class showcase implements renderable, templatable {
             'actionurl' => $baseurl->out(false),
             'searchlabel' => self::search_label(),
             'query' => $query,
-            'categories' => $this->categories($categoryid),
+            'categorygroups' => $this->categories($categoryid),
             'haslevels' => !empty($levels),
             'levels' => array_map(static fn($value, $label) => ['value' => (string)$value, 'label' => $label, 'selected' => (string)$value === $level], array_keys($levels), array_values($levels)),
             'courses' => $cards,
@@ -121,6 +121,16 @@ class showcase implements renderable, templatable {
         ];
     }
 
+    /**
+     * Return the eligible category hierarchy as native select groups.
+     *
+     * A category can be selected to include its descendants. Native HTML
+     * optgroup labels are not selectable, so each group starts with an
+     * explicit option representing all courses in its parent category.
+     *
+     * @param int $selectedid Currently selected category id.
+     * @return array<int, array{label: string, options: array<int, array{id: int, label: string, selected: bool}>}>
+     */
     private function categories(int $selectedid): array {
         global $DB, $SITE;
         $sql = "SELECT DISTINCT cc.id, cc.name, cc.path FROM {course_categories} cc JOIN {course} c ON c.category = cc.id WHERE c.id <> :siteid AND c.visible = :visible AND cc.visible = :categoryvisible ORDER BY cc.path";
@@ -134,20 +144,39 @@ class showcase implements renderable, templatable {
             return [];
         }
         $categories = $DB->get_records_list('course_categories', 'id', array_values($eligibleids), 'path ASC', 'id,name,path,visible');
-        $result = [];
+        $groups = [];
         foreach ($categories as $category) {
             if (!$category->visible) {
                 continue;
             }
-            $names = [];
+            $ancestorids = [];
             foreach (explode('/', trim($category->path, '/')) as $ancestorid) {
+                $ancestorid = (int)$ancestorid;
                 if (isset($categories[$ancestorid]) && $categories[$ancestorid]->visible) {
-                    $names[] = format_string($categories[$ancestorid]->name);
+                    $ancestorids[] = $ancestorid;
                 }
             }
-            $result[] = ['id' => $category->id, 'name' => implode(' / ', $names), 'selected' => (int)$category->id === $selectedid];
+            if (!$ancestorids) {
+                continue;
+            }
+
+            $rootid = $ancestorids[0];
+            $rootname = format_string($categories[$rootid]->name);
+            if (!isset($groups[$rootid])) {
+                $groups[$rootid] = ['label' => $rootname, 'options' => []];
+            }
+
+            $depth = count($ancestorids) - 1;
+            $label = $depth === 0
+                ? get_string('categorygroupall', 'local_catalogo_publico', $rootname)
+                : str_repeat("\u{2014} ", $depth) . format_string($category->name);
+            $groups[$rootid]['options'][] = [
+                'id' => (int)$category->id,
+                'label' => $label,
+                'selected' => (int)$category->id === $selectedid,
+            ];
         }
-        return $result;
+        return array_values($groups);
     }
 
     private function card(stdClass $course, renderer_base $output, bool $loggedin, bool $favorited, moodle_url $returnurl): array {
