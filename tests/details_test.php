@@ -19,4 +19,26 @@ final class details_test extends \advanced_testcase {
         set_config('showsyllabus', 1, 'local_catalogo_publico');
         $this->assertTrue(details::show_syllabus());
     }
+
+    /** A course can inherit, show, or hide the course outline independently. */
+    public function test_course_syllabus_visibility_overrides_site_setting(): void {
+        $this->resetAfterTest(true);
+        $course = $this->getDataGenerator()->create_course();
+
+        set_config('showsyllabus', 0, 'local_catalogo_publico');
+        $this->assertSame(details::SYLLABUS_INHERIT, details::get_course_syllabus_visibility((int)$course->id));
+        $this->assertFalse(details::show_syllabus((int)$course->id));
+
+        details::set_course_syllabus_visibility((int)$course->id, details::SYLLABUS_SHOW);
+        $this->assertSame(details::SYLLABUS_SHOW, details::get_course_syllabus_visibility((int)$course->id));
+        $this->assertTrue(details::show_syllabus((int)$course->id));
+
+        details::set_course_syllabus_visibility((int)$course->id, details::SYLLABUS_HIDE);
+        $this->assertSame(details::SYLLABUS_HIDE, details::get_course_syllabus_visibility((int)$course->id));
+        $this->assertFalse(details::show_syllabus((int)$course->id));
+
+        details::set_course_syllabus_visibility((int)$course->id, details::SYLLABUS_INHERIT);
+        $this->assertSame(details::SYLLABUS_INHERIT, details::get_course_syllabus_visibility((int)$course->id));
+        $this->assertFalse(details::show_syllabus((int)$course->id));
+    }
 }

@@ -15,7 +15,9 @@ Instale a branch correspondente ao Moodle e execute `php admin/cli/upgrade.php -
 
 ## Administração
 
-Em **Administração do site → Plugins → Plugins locais → Catálogo público de cursos**, é possível configurar título, rótulo de busca, botões, metadados e a exibição da ementa na página de detalhes.
+Em **Administração do site → Plugins → Plugins locais → Catálogo público de cursos**, é possível configurar título, rótulo de busca, botões, metadados e a exibição padrão da ementa na página de detalhes.
+
+Quem possui a capacidade nativa de atualizar um curso encontra **Catálogo público** nas configurações daquele curso. Nessa tela pode manter a configuração geral ou optar por exibir ou ocultar a ementa somente para aquele curso.
 
 O filtro de categorias usa a hierarquia nativa do Moodle: categorias-pai aparecem agrupadas e subcategorias são apresentadas com identação. A entrada **Todos em _categoria_** permite filtrar diretamente uma categoria-pai.
 
