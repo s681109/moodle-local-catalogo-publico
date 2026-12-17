@@ -7,6 +7,9 @@ use local_catalogo_publico\details;
 
 defined('MOODLE_INTERNAL') || die();
 
+global $CFG;
+require_once($CFG->libdir . '/formslib.php');
+
 /** Form for the catalogue-specific course outline preference. */
 final class course_syllabus extends \moodleform {
     /** Define the form elements. */
