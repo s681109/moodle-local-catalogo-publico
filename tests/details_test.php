@@ -41,4 +41,12 @@ final class details_test extends \advanced_testcase {
         $this->assertSame(details::SYLLABUS_INHERIT, details::get_course_syllabus_visibility((int)$course->id));
         $this->assertFalse(details::show_syllabus((int)$course->id));
     }
+
+    /** The course preference form loads Moodle's form API before extending it. */
+    public function test_course_syllabus_form_is_available(): void {
+        $classname = '\\local_catalogo_publico\\form\\course_syllabus';
+
+        $this->assertTrue(class_exists($classname));
+        $this->assertTrue(is_subclass_of($classname, '\\moodleform'));
+    }
 }
