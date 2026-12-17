@@ -7,6 +7,12 @@ O repositório não utiliza tags de distribuição. Use o histórico Git da bran
 - Documentadas as linhas `MOODLE_405_STABLE` e `MOODLE_501_STABLE`.
 - Registrados os recursos recentes de filtro de categorias e controle da ementa.
 
+## Controle de ementa por curso — 17/12/2026
+
+- O padrão global de ementa passou a aceitar substituição por curso: herdar a configuração geral, exibir ou ocultar.
+- A preferência é armazenada pelo plugin e administrada na navegação de configurações do curso por usuários com a capacidade nativa `moodle/course:update`.
+- A mudança não altera o core do Moodle e não altera o conteúdo ou a visibilidade do curso; ela afeta somente a seção de ementa da página pública de detalhes.
+
 ## Moodle 5.1 — `MOODLE_501_STABLE`
 
 - Versão `2026121602`, release `0.1.0`.

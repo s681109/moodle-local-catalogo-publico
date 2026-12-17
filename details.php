@@ -36,7 +36,7 @@ $context = context_course::instance($course->id);
 $title = format_string($course->fullname, true, ['context' => $context]);
 $summary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
 $imageurl = \core_course\external\course_summary_exporter::get_course_image($course);
-$showsyllabus = \local_catalogo_publico\details::show_syllabus();
+$showsyllabus = \local_catalogo_publico\details::show_syllabus((int)$course->id);
 $syllabus = $showsyllabus ? \local_catalogo_publico\syllabus::for_course($course) : [];
 $accessbuttontext = trim((string)get_config('local_catalogo_publico', 'accessbuttontext'));
 $accessbuttontext = $accessbuttontext === '' ? get_string('accesscourse', 'local_catalogo_publico') : $accessbuttontext;
